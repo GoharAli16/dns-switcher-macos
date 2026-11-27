@@ -1,0 +1,25 @@
+name: Build and test macOS app
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run non-mutating checks
+        run: ./scripts/test.sh
+      - name: Build universal app
+        run: ARCHS='arm64 x86_64' ./scripts/build.sh
+      - name: Verify architecture and signature
+        run: |
+          codesign --verify --deep --strict 'dist/DNS Switcher.app'
+          python3 -c "import subprocess; a=subprocess.check_output(['lipo','-archs','dist/DNS Switcher.app/Contents/MacOS/DNSSwitcher'],text=True).split(); assert set(a)=={'arm64','x86_64'},a"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DNS-Switcher-macOS
+          path: dist/DNS Switcher.app

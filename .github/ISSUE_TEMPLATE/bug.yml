@@ -1,0 +1,20 @@
+name: Bug report
+description: Report a DNS Switcher problem
+body:
+  - type: textarea
+    attributes:
+      label: What happened and what did you expect?
+      description: Redact internal resolver addresses, service names and other personal information.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: macOS version and Mac architecture
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Reproduction steps
+      description: Say whether a VPN or managed network is involved. Never share credentials.
+    validations:
+      required: true

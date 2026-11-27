@@ -1,0 +1,13 @@
+title: DNS Switcher for macOS
+description: Free open-source Mac menu bar DNS switcher. Save custom IPv4 and IPv6 profiles, switch public DNS providers, or return to Automatic.
+url: https://goharali16.github.io
+baseurl: /dns-switcher-macos
+theme: minima
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+header_pages:
+  - setup.md
+  - troubleshooting.md
+exclude:
+  - keyword-research.md
